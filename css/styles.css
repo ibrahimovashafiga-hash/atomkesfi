@@ -1,0 +1,176 @@
+/* AtomKəşf — Custom Futuristic Glassmorphism & Neon HUD Styles */
+
+@layer base {
+  html, body {
+    margin: 0;
+    padding: 0;
+    scroll-behavior: smooth;
+    background-color: #0e1321;
+  }
+  body {
+    overscroll-behavior: none;
+    background-image:
+      radial-gradient(circle at 12% 14%, rgba(6, 182, 212, 0.08), transparent 36%),
+      radial-gradient(circle at 88% 35%, rgba(139, 92, 246, 0.08), transparent 40%),
+      radial-gradient(circle at 50% 90%, rgba(16, 185, 129, 0.05), transparent 42%);
+    background-attachment: fixed;
+  }
+}
+
+/* Tabular numbers for scientific data */
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Glassmorphic Panel */
+.glass-panel {
+  background: rgba(22, 27, 42, 0.80);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+}
+
+/* Navigation active & inactive styles */
+.nav-link {
+  color: #bcc9cd;
+}
+.nav-link:hover {
+  color: #dee2f6;
+  background-color: #252a39;
+}
+.nav-link.active {
+  background-color: #06b6d4;
+  color: #003640;
+  font-weight: 700;
+  box-shadow: 0 0 18px rgba(6, 182, 212, 0.45);
+}
+
+.nav-link-mobile {
+  color: #bcc9cd;
+}
+.nav-link-mobile:hover {
+  background-color: #252a39;
+  color: #dee2f6;
+}
+.nav-link-mobile.active {
+  background-color: rgba(6, 182, 212, 0.18);
+  color: #4cd7f6;
+  border: 1px solid rgba(76, 215, 246, 0.35);
+}
+
+/* Custom sleek scrollbar */
+.custom-scroll::-webkit-scrollbar {
+  width: 5px;
+  height: 5px;
+}
+.custom-scroll::-webkit-scrollbar-track {
+  background: rgba(9, 14, 28, 0.4);
+  border-radius: 9999px;
+}
+.custom-scroll::-webkit-scrollbar-thumb {
+  background: rgba(76, 215, 246, 0.25);
+  border-radius: 9999px;
+}
+.custom-scroll::-webkit-scrollbar-thumb:hover {
+  background: rgba(76, 215, 246, 0.5);
+}
+
+/* Orbital Rotation Animations */
+@keyframes orbitSpin {
+  from { transform: translate(-50%, -50%) rotate(0deg); }
+  to   { transform: translate(-50%, -50%) rotate(360deg); }
+}
+@keyframes orbitSpinReverse {
+  from { transform: translate(-50%, -50%) rotate(360deg); }
+  to   { transform: translate(-50%, -50%) rotate(0deg); }
+}
+.orbit-spin-slow {
+  animation: orbitSpin 42s linear infinite;
+}
+.orbit-spin-reverse {
+  animation: orbitSpinReverse 28s linear infinite;
+}
+
+/* SVG Energy Conduit Flow */
+@keyframes bondFlow {
+  from { stroke-dashoffset: 24; }
+  to   { stroke-dashoffset: 0; }
+}
+.bond-energy-line {
+  animation: bondFlow 1.2s linear infinite;
+}
+
+/* Atom Node Pop-in & Hover */
+@keyframes atomPop {
+  0%   { opacity: 0; transform: translate(-50%, -50%) scale(0.55); }
+  75%  { opacity: 1; transform: translate(-50%, -50%) scale(1.08); }
+  100% { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+}
+.atom-node {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  animation: atomPop 0.28s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  transition: left 0.35s cubic-bezier(0.22, 1, 0.36, 1), top 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.atom-node:hover .atom-sphere {
+  transform: scale(1.08);
+}
+
+/* Synthesis Celebration Flash */
+@keyframes synthBurst {
+  0%   { box-shadow: 0 0 0 0 rgba(78, 222, 163, 0.7), 0 0 40px rgba(6, 182, 212, 0.2); }
+  50%  { box-shadow: 0 0 0 10px rgba(78, 222, 163, 0.15), 0 0 65px rgba(78, 222, 163, 0.55); }
+  100% { box-shadow: 0 0 0 0 rgba(78, 222, 163, 0), 0 0 40px rgba(6, 182, 212, 0.15); }
+}
+.synth-burst {
+  animation: synthBurst 0.9s ease-out;
+}
+
+/* Shake on valency error */
+@keyframes chamberShake {
+  0%, 100% { transform: translateX(0); }
+  20%, 60% { transform: translateX(-6px); }
+  40%, 80% { transform: translateX(6px); }
+}
+.chamber-shake {
+  animation: chamberShake 0.42s ease-in-out;
+}
+
+/* Modal entrance */
+@keyframes modalIn {
+  from { opacity: 0; transform: translateY(12px) scale(0.97); }
+  to   { opacity: 1; transform: translateY(0) scale(1); }
+}
+.animate-modal-in {
+  animation: modalIn 0.22s ease-out forwards;
+}
+
+/* Toast entrance */
+@keyframes toastIn {
+  from { opacity: 0; transform: translateX(24px); }
+  to   { opacity: 1; transform: translateX(0); }
+}
+.toast-item {
+  animation: toastIn 0.25s ease-out forwards;
+}
+
+/* Bohr Shell SVG Spin */
+@keyframes bohrRotate {
+  from { transform: rotate(0deg); }
+  to   { transform: rotate(360deg); }
+}
+.bohr-orbit-group {
+  transform-origin: 120px 120px;
+}
+.bohr-orbit-1 { animation: bohrRotate 8s linear infinite; }
+.bohr-orbit-2 { animation: bohrRotate 13s linear infinite reverse; }
+.bohr-orbit-3 { animation: bohrRotate 19s linear infinite; }
+.bohr-orbit-4 { animation: bohrRotate 25s linear infinite reverse; }
+
+/* XP Pop */
+@keyframes xpPulse {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.16); }
+}
+.xp-pop {
+  animation: xpPulse 0.45s ease-in-out;
+}
